@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+}
+
+@theme {
+  --color-ink: #0f1c3f;
+  --color-navy: #1b2f6b;
+  --color-body: #46536f;
+  --color-sun: #fbbc1d;
+  --color-sun-soft: #fff5d9;
+  --color-rule: #d8e1f1;
+  --color-mist: #f5f8fd;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-body);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-ink);
+  }
+
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+}
+
+/* Notebook paper: horizontal rules 2rem apart. They fade out towards the left
+   so they never run behind the text, and are off below the desktop layout. */
+@utility ruled {
+  @media (width >= 64rem) {
+    background-image:
+      linear-gradient(to right, #fff 45%, transparent 75%),
+      linear-gradient(
+        to bottom,
+        transparent calc(2rem - 1px),
+        var(--color-rule) calc(2rem - 1px)
+      );
+    background-size:
+      100% 100%,
+      100% 2rem;
+  }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Gentle entrance as sections scroll into view. No JavaScript, and content is
+   fully visible wherever this isn't supported or motion is reduced. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+
+  .panel-in {
+    animation: panel-in 220ms var(--ease-out-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}

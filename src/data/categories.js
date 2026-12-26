@@ -1,0 +1,48 @@
+export const categories = [
+  {
+    title: "School Stationery",
+    description: "Pencils, geometry boxes, covers and everyday classroom needs.",
+    href: "/school-supplies",
+    image: "/images/colour-pencils-interlocked.jpg",
+    alt: "Two rows of coloured pencils with their tips interlocking",
+    wide: true,
+  },
+  {
+    title: "Office Supplies",
+    description: "Files, clips, printer paper and desk basics.",
+    href: "/office-supplies",
+    image: "/images/office-clips-pins.jpg",
+    alt: "Binder clips, push pins and paper clips on a yellow surface",
+  },
+  {
+    title: "Notebooks & Registers",
+    description: "Ruled, unruled, long books and registers.",
+    href: "/stationery#notebooks",
+    image: "/images/notebook-pen-desk.jpg",
+    position: "object-left-bottom",
+    alt: "Spiral notebook and blue pen beside a laptop on a desk",
+  },
+  {
+    title: "Pens & Writing Supplies",
+    description: "Ball, gel and fountain pens, pencils and markers.",
+    href: "/stationery#pens",
+    image: "/images/pens-in-cup.jpg",
+    alt: "Pens and highlighters in a black mesh desk cup",
+  },
+  {
+    title: "Art & Craft Supplies",
+    description: "Colours, brushes, papers and project material.",
+    href: "/stationery#art",
+    image: "/images/paint-brushes.jpg",
+    position: "object-bottom",
+    alt: "Used paint brushes standing in front of a dark canvas",
+  },
+  {
+    title: "Books & Educational Materials",
+    description: "Textbooks, workbooks, guides and reference books.",
+    href: "/books",
+    image: "/images/book-stack.jpg",
+    alt: "Stack of hardback and paperback books against a dark background",
+    wide: true,
+  },
+];
